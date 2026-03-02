@@ -27,10 +27,9 @@ import type { WorkflowStep } from "./types";
 // }
 
 function getWalletSourceSteps(node: any, prevStep?: any, isLastNode = false): WorkflowStep[] {
-    if (prevStep && prevStep.app == 'FungibleToken' && prevStep.action == 'withdraw') {
-        // ignore
-        return []
-    }
+    // if (prevStep && (prevStep.app != 'FungibleToken' || prevStep.action != 'withdraw')) {
+    //     throw new Error('Invalid connection')
+    // }
 
     return [{
         app: 'FungibleToken',
@@ -43,10 +42,9 @@ function getWalletSourceSteps(node: any, prevStep?: any, isLastNode = false): Wo
 }
 
 function getWalletSinkSteps(node: any, prevStep?: any, isLastNode = false): WorkflowStep[] {
-    if (prevStep && prevStep.app == 'FungibleToken' && prevStep.action == 'deposit') {
-        // ignore
-        return []
-    }
+    // if (prevStep && prevStep.app == 'FungibleToken' && prevStep.action == 'deposit') {
+    //     throw new Error('Invalid connection')
+    // }
 
     return [{
         app: 'FungibleToken',
@@ -58,6 +56,9 @@ function getWalletSinkSteps(node: any, prevStep?: any, isLastNode = false): Work
 }
 
 function getSwapperSteps(node: any, prevStep?: any, isLastNode = false): WorkflowStep[] {
+    if (prevStep.app == 'FungibleToken' && prevStep.action == 'deposit') {
+        throw new Error('Cannot connect to Wallet Sink, add a Source first')
+    }
     switch (node.data.protocol) {
         case 'IncrementFi': return [{
             app: 'IncrementFi.Swapper',
@@ -71,6 +72,9 @@ function getSwapperSteps(node: any, prevStep?: any, isLastNode = false): Workflo
 }
 
 function getLiquidStakingSteps(node: any, prevStep?: any, isLastNode = false): WorkflowStep[] {
+    if (prevStep.app == 'FungibleToken' && prevStep.action == 'deposit') {
+        throw new Error('Cannot connect to Wallet Sink, add a Source first')
+    }
     switch (node.data.protocol) {
         case 'IncrementFi':
             const inputToken = prevStep!.outputToken

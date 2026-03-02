@@ -19,7 +19,7 @@ export function CustomEdge({
     style = {},
     markerEnd,
     onEdgeClick,
-}) {
+}: any) {
     const [edgePath, labelX, labelY] = getBezierPath({
         sourceX,
         sourceY,

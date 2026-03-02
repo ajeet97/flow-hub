@@ -1,7 +1,7 @@
 import { Handle, Position } from '@xyflow/react';
 import { Clock, RotateCcw } from 'lucide-react';
 
-const CustomNode = ({ children, bgColor, selected }) => {
+const CustomNode = ({ children, bgColor, selected }: any) => {
     // can't directly create dynamic class using props
     // https://tailwindcss.com/docs/detecting-classes-in-source-files#dynamic-class-names
     const colorVariants: { [bg: string]: string } = {
@@ -24,7 +24,7 @@ const CustomNode = ({ children, bgColor, selected }) => {
     )
 }
 
-export const WalletSourceNode = ({ data, selected }) => (
+export const WalletSourceNode = ({ data, selected }: any) => (
     <CustomNode bgColor='blue' selected={selected}>
         <div className="flex items-center gap-2">
             <div className="w-3 h-3 bg-blue-500 rounded-full"></div>
@@ -36,7 +36,7 @@ export const WalletSourceNode = ({ data, selected }) => (
     </CustomNode>
 );
 
-export const WalletSinkNode = ({ data, selected }) => (
+export const WalletSinkNode = ({ data, selected }: any) => (
     <CustomNode bgColor='pink' selected={selected}>
         <div className="flex items-center gap-2">
             <div className="w-3 h-3 bg-pink-500 rounded-full"></div>
@@ -57,7 +57,7 @@ export const WalletSinkNode = ({ data, selected }) => (
 //     </CustomNode>
 // );
 
-export const SwapperNode = ({ data, selected }) => (
+export const SwapperNode = ({ data, selected }: any) => (
     <CustomNode bgColor='green' selected={selected}>
         <div className="flex items-center gap-2">
             <div className="w-3 h-3 bg-green-500 rounded-full"></div>
@@ -71,7 +71,7 @@ export const SwapperNode = ({ data, selected }) => (
     </CustomNode>
 );
 
-export const LiquidStakingNode = ({ data, selected }) => (
+export const LiquidStakingNode = ({ data, selected }: any) => (
     <CustomNode bgColor='purple' selected={selected}>
         <div className="flex items-center gap-2">
             <div className="w-3 h-3 bg-purple-500 rounded-full"></div>
@@ -84,7 +84,7 @@ export const LiquidStakingNode = ({ data, selected }) => (
     </CustomNode>
 );
 
-export const LendingNode = ({ data, selected }) => (
+export const LendingNode = ({ data, selected }: any) => (
     <CustomNode bgColor='yellow' selected={selected}>
         <div className="flex items-center gap-2">
             <div className="w-3 h-3 bg-yellow-500 rounded-full"></div>
@@ -100,7 +100,7 @@ export const LendingNode = ({ data, selected }) => (
     </CustomNode>
 );
 
-export const FlashLoanNode = ({ data, selected }) => (
+export const FlashLoanNode = ({ data, selected }: any) => (
     <CustomNode bgColor='red' selected={selected}>
         <div className="flex items-center gap-2">
             <div className="w-3 h-3 bg-red-500 rounded-full"></div>
@@ -113,7 +113,7 @@ export const FlashLoanNode = ({ data, selected }) => (
     </CustomNode>
 );
 
-export const PriceNode = ({ data, selected }) => (
+export const PriceNode = ({ data, selected }: any) => (
     <CustomNode bgColor='gray' selected={selected}>
         <div className="flex items-center gap-2">
             <div className="w-3 h-3 bg-gray-500 rounded-full"></div>
@@ -126,7 +126,7 @@ export const PriceNode = ({ data, selected }) => (
     </CustomNode>
 );
 
-export const LoopNode = ({ data, selected }) => (
+export const LoopNode = ({ data, selected }: any) => (
     <CustomNode bgColor='indigo' selected={selected}>
         <div className="flex items-center gap-2">
             <RotateCcw className="w-4 h-4 text-indigo-600" />
@@ -139,7 +139,7 @@ export const LoopNode = ({ data, selected }) => (
     </CustomNode>
 );
 
-export const ScheduleNode = ({ data, selected }) => (
+export const ScheduleNode = ({ data, selected }: any) => (
     <CustomNode bgColor='orange' selected={selected}>
         <div className="flex items-center gap-2">
             <Clock className="w-4 h-4 text-orange-600" />

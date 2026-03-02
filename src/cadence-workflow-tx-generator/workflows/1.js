@@ -5,8 +5,8 @@ module.exports = {
             action: 'withdraw',
             token: 'FlowToken',
             account: 'self',
-            input: 100, // user input for first step
-            outputType: 'FungibleToken.Vault'
+            amount: 100, // user input for first step
+            outputType: 'FlowToken.Vault'
         },
         {
             app: 'IncrementFi.LiquidStaking',
@@ -18,8 +18,8 @@ module.exports = {
             app: 'FungibleToken',
             action: 'deposit',
             token: 'stFlowToken',
-            address: 'self',
-            inputType: 'FungibleToken.Vault',
+            account: 'self',
+            inputType: 'stFlowToken.Vault',
             outputType: 'FungibleToken.Vault'
         }
     ]

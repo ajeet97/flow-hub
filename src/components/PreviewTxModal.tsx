@@ -7,7 +7,7 @@ export const PreviewTxModal = ({
     isOpen,
     onClose,
     txCode,
-}) => {
+}: any) => {
     let [txId, setTxId] = useState('')
 
     const handleClose = () => {
@@ -29,7 +29,7 @@ export const PreviewTxModal = ({
 
     // Handle ESC key press
     useEffect(() => {
-        const handleEscKey = (e) => {
+        const handleEscKey = (e: any) => {
             if (e.key === 'Escape' && isOpen) {
                 handleClose();
             }

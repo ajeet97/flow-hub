@@ -8,6 +8,7 @@ import {
     useEdgesState,
     MarkerType,
     Position,
+    BackgroundVariant,
 } from '@xyflow/react';
 import '@xyflow/react/dist/style.css';
 import { Play } from 'lucide-react';
@@ -42,7 +43,7 @@ const nodeTypes = {
 };
 
 const WorkflowBuilder = () => {
-    const getDefaultNodeData = (type) => {
+    const getDefaultNodeData = (type: string) => {
         switch (type) {
             case 'walletSource':
                 return { amount: '100', token: 'USDCFlow' };
@@ -84,13 +85,13 @@ const WorkflowBuilder = () => {
     const [nodeCounter, setNodeCounter] = useState(1);
     const [txCode, setTxCode] = useState('');
 
-    const onNodeClick = useCallback((event, node) => {
+    const onNodeClick = useCallback((event: any, node: any) => {
         event.stopPropagation();
         setSelectedNode(node);
         setShowConfig(true);
     }, []);
 
-    const addNode = (type) => {
+    const addNode = (type: any) => {
         const newId = `${nodeCounter + 1}`;
         setNodeCounter(prev => prev + 1);
 
@@ -110,6 +111,7 @@ const WorkflowBuilder = () => {
             sourcePosition: Position.Bottom,
             targetPosition: Position.Top,
         };
+        //@ts-ignore
         const newNodes = nodes.concat(newNode);
 
         try {
@@ -142,7 +144,7 @@ const WorkflowBuilder = () => {
         }
     };
 
-    const updateNodeData = (nodeId, newData) => {
+    const updateNodeData = (nodeId: any, newData: any) => {
         setNodes(nds => nds.map(node =>
             node.id === nodeId
                 ? { ...node, data: { ...node.data, ...newData } }
@@ -151,10 +153,10 @@ const WorkflowBuilder = () => {
     };
 
     const customEdgeTypes = useMemo(() => ({
-        default: (props) => <CustomEdge {...props} />
+        default: (props: any) => <CustomEdge {...props} />
     }), []);
 
-    const onExecuteClick = useCallback((event) => {
+    const onExecuteClick = useCallback((event: any) => {
         event.stopPropagation();
 
         console.log('txCode:', txCode);
@@ -249,7 +251,7 @@ const WorkflowBuilder = () => {
                     >
                         <Controls />
                         {/* <MiniMap /> */}
-                        <Background variant="dots" gap={12} size={1} />
+                        <Background variant={BackgroundVariant.Dots} gap={12} size={1} />
                         {/* <defs>
                             <marker
                                 id="arrow"

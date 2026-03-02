@@ -16,7 +16,7 @@ export const ConfigPanel = ({
     showConfig,
     setShowConfig,
     updateNodeData,
-}) => {
+}: { nodes: any[], [k: string]: any }) => {
     if (!selectedNode || !showConfig) return null;
 
     const nodeData = selectedNode.data;
